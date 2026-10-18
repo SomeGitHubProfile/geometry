@@ -1,5 +1,5 @@
-add_library(application INTERFACE)
+add_library(geometry_application INTERFACE)
 
-add_library(geometry::application ALIAS application)
+add_library(geometry::application ALIAS geometry_application)
 
-target_link_libraries(application INTERFACE geometry::domain)
+target_link_libraries(geometry_application INTERFACE geometry::domain)
