@@ -1,0 +1,42 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "domain-only",
+      "displayName": "Domain",
+      "description": "Configure without the Qt desktop application.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/domain-only",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "QT_UI_ENABLED": "OFF"
+      }
+    },
+    {
+      "name": "app-debug",
+      "displayName": "Qt application - Debug",
+      "description": "Configure the Qt desktop application.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/app-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "QT_UI_ENABLED": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "domain-only",
+      "configurePreset": "domain-only"
+    },
+    {
+      "name": "app-debug",
+      "configurePreset": "app-debug"
+    }
+  ]
+}
