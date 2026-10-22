@@ -1,4 +1,5 @@
-cmake_minimum_required(VERSION 3.25)
+cmake_minimum_required(VERSION 3.7)
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 project(
     geometry
@@ -10,28 +11,37 @@ project(
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # Generate compile_commands.json for tooling such as clang-tidy
 
-# Generate compile_commands.json for tooling such as clang-tidy
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-
-# Allow configuring the non-Qt layers without installing Qt
-option(
-    QT_UI_ENABLED
-    "Building the Qt desktop application"
-    ON
-)
+include(FetchContent)
+include(CTest)
+include(build)
 
 # Architecture layers
 add_subdirectory(src/domain)
 add_subdirectory(src/application)
 add_subdirectory(src/presentation)
 
-# Qt is required only when building the desktop application
-if(QT_UI_ENABLED)
-    find_package(Qt6 6.8 REQUIRED COMPONENTS Widgets)
+option(DEV_DEPLOY_QT_RUNTIME "Whether copy dlls and other runtime-needed files into build folder" OFF)
 
+option(QT_UI_ENABLED "Building the Qt desktop application" ON) # OFF allows configuring the non-Qt layers without installing Qt
+if(QT_UI_ENABLED) # Qt UI required if we build executable application
+    find_package(Qt6 6.8 REQUIRED COMPONENTS Widgets)
     qt_standard_project_setup()
 
     add_subdirectory(src/ui)
     add_subdirectory(src/app)
+endif()
+
+# Tests go after Qt UI, because tests/ui uses Qt
+if(BUILD_TESTING)
+    FetchContent_Declare(
+        Catch2
+        URL https://github.com/catchorg/Catch2/archive/refs/tags/v3.16.1.tar.gz
+        URL_HASH SHA256=D16BD1B8B2364918BD472CB216394ACB93BDE6784890DF0D91BCCFB3F28D777D
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    )
+    FetchContent_MakeAvailable(Catch2)
+
+    add_subdirectory(tests)
 endif()

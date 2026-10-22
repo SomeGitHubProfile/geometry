@@ -1,8 +1,8 @@
 qt_add_library(
     geometry_ui
     STATIC
-    main_window.cpp
     include/geometry/ui/main_window.hpp
+    main_window.cpp
 )
 
 add_library(geometry::ui ALIAS geometry_ui)

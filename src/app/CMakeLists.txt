@@ -8,3 +8,7 @@ set_target_properties(
     WIN32_EXECUTABLE ON
     MACOSX_BUNDLE ON
 )
+
+if(DEV_DEPLOY_QT_RUNTIME)
+    dev_deploy_runtime_qt_executable(geometry)
+endif()

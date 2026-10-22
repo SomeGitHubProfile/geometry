@@ -1,0 +1,44 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "REPLACE-with-your-debug-name",
+      "displayName": "REPLACE-with-your-debug-display-name",
+      "inherits": "app-debug",
+      "binaryDir": "${sourceDir}/build/REPLACE-with-your-debug-name",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": {
+          "type": "FILEPATH",
+          "value": "REPLACE-with-path-to-your-mingw-c++-executable"
+        },
+        "CMAKE_MAKE_PROGRAM": {
+          "type": "FILEPATH",
+          "value": "REPLACE-with-path-to-your-Qt-Ninja-executable"
+        },
+        "CMAKE_PREFIX_PATH": {
+          "type": "PATH",
+          "value": "REPLACE-with-path-to-your-mingw-directory-inside-current-Qt-version-directory;REPLACE-with-path-to-your-Catch2-v3-directory-if-you-use-system-Catch2"
+        }
+      }
+    },
+    {
+      "name": "REPLACE-with-your-debug-deploy-name",
+      "displayName": "REPLACE-with-your-debug-deploy-display-name",
+      "inherits": "REPLACE-with-your-debug-name",
+      "binaryDir": "${sourceDir}/build/REPLACE-with-your-debug-deploy-name",
+      "cacheVariables": {
+        "DEV_DEPLOY_QT_RUNTIME": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "REPLACE-with-your-debug-name",
+      "configurePreset": "REPLACE-with-your-debug-name"
+    },
+    {
+      "name": "REPLACE-with-your-debug-deploy-name",
+      "configurePreset": "REPLACE-with-your-debug-deploy-name"
+    }
+  ]
+}
