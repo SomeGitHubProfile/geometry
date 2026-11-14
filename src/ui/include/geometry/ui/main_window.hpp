@@ -1,7 +1,6 @@
 #pragma once
 
 #include <QMainWindow>
-#include <QString>
 
 class QTabWidget;
 
@@ -10,7 +9,7 @@ namespace geometry::ui {
     public:
         explicit MainWindow(QWidget* parent = nullptr);
 
-        int add_tab(QString title, QWidget* page);
+        int add_tab(const QString& title, QWidget* page);
 
     private:
         QTabWidget* tabs;

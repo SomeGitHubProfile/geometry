@@ -3,6 +3,8 @@
 #include <QApplication>
 
 int main(int argc, char* argv[]) {
-    QApplication application{argc, argv};
+    int qt_argc = 1;
+    char* qt_argv[] = { argv[0], nullptr };
+    QApplication application{qt_argc, qt_argv};
     return Catch::Session().run(argc, argv);
 }

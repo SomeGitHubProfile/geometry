@@ -15,16 +15,16 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # Generate compile_commands.json for tooli
 
 include(FetchContent)
 include(CTest)
+include(options)
 include(build)
 
 # Architecture layers
+add_subdirectory(src/shared_utils)
+add_subdirectory(src/maths)
 add_subdirectory(src/domain)
 add_subdirectory(src/application)
 add_subdirectory(src/presentation)
 
-option(DEV_DEPLOY_QT_RUNTIME "Whether copy dlls and other runtime-needed files into build folder" OFF)
-
-option(QT_UI_ENABLED "Building the Qt desktop application" ON) # OFF allows configuring the non-Qt layers without installing Qt
 if(QT_UI_ENABLED) # Qt UI required if we build executable application
     find_package(Qt6 6.8 REQUIRED COMPONENTS Widgets)
     qt_standard_project_setup()
