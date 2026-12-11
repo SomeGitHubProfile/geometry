@@ -7,7 +7,7 @@
 #include <vector>
 
 using geometry::maths::types::Point2D;
-using geometry::domain::convex_hull::andrews_monotone_chain;
+using geometry::domain::algorithms::convex_hull::andrews_monotone_chain;
 
 TEST_CASE ("Convex hull of an empty range is empty") {
     constexpr std::vector<Point2D<>> points{};

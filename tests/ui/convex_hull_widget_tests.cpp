@@ -9,7 +9,7 @@
 
 #include <geometry/ui/convex_hull_widget/convex_hull_widget_descriptors.hpp>
 
-using namespace geometry::ui::convex_hull_widget;
+using namespace geometry::ui::convex_hull;
 
 TEST_CASE("ConvexHullWidget forwards point clicks") {
     ConvexHullWidget view;

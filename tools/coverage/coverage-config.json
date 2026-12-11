@@ -1,0 +1,18 @@
+{
+    "report": {
+        "include": [
+            "src/**/*.c",
+            "src/**/*.cc",
+            "src/**/*.cpp",
+            "src/**/*.cxx",
+            "src/**/*.h",
+            "src/**/*.hh",
+            "src/**/*.hpp",
+            "src/**/*.hxx",
+            "src/**/*.ipp",
+            "src/**/*.tpp",
+            "src/**/*.inl"
+        ],
+        "exclude": []
+    }
+}

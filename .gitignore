@@ -18,10 +18,15 @@ compile_commands.json
 CMakeUserPresets.json
 
 # Local IDE configuration
-/.idea/
-/.run/
-/.vscode/
+.idea/
+.run/
+.vscode/
 *.user
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
 
 # Compiled binaries and libraries
 *.exe
@@ -39,8 +44,6 @@ CMakeUserPresets.json
 *.dSYM/
 
 # Test and coverage artifacts
-/coverage/
-/docs/api/
 *.gcda
 *.gcno
 *.gcov

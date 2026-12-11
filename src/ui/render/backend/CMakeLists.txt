@@ -9,3 +9,4 @@ add_library(
 add_library(geometry::ui::render::backend ALIAS geometry_ui_render_backend)
 target_include_directories(geometry_ui_render_backend PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 target_link_libraries(geometry_ui_render_backend PUBLIC geometry::ui::render)
+enable_coverage(geometry_ui_render_backend)

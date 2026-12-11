@@ -26,3 +26,5 @@ endif()
 if(DEV_DEPLOY_QT_RUNTIME)
     dev_deploy_runtime_qt_executable(geometry)
 endif()
+
+enable_coverage(geometry)

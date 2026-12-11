@@ -19,3 +19,4 @@ target_link_libraries(
     PUBLIC
     geometry::maths
 )
+enable_coverage(geometry_algorithms)

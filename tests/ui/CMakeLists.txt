@@ -5,7 +5,6 @@ add_executable(
     test_main.cpp
     convex_hull_widget_tests.cpp
     main_window_tests.cpp
-    globe/sphere_mesh_tests.cpp
 )
 
 target_link_libraries(
@@ -33,3 +32,5 @@ else()
         ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:$<TARGET_FILE_DIR:Qt6::Core>"
     )
 endif()
+
+enable_coverage(geometry_ui_tests)

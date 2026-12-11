@@ -10,15 +10,18 @@
 #include <geometry/application/convex_hull/convex_hull_use_case.hpp>
 
 using geometry::maths::types::Point2D;
+using namespace geometry::presentation::convex_hull;
 
 namespace {
-    class ConvexHullViewMock final : public geometry::presentation::ConvexHullView {
+    class ConvexHullViewMock final : public ConvexHullView {
         std::vector<Point2D<>> displayed_points_{};
         std::vector<Point2D<>> displayed_hull_{};
         bool displayed_compute_on_point_added_state_{};
         std::string displayed_status_{};
 
         PointAddRequestedHandler point_add_requested_handler_{};
+        PointMoveRequestedHandler point_move_requested_handler_{};
+        PointDeleteRequestedHandler point_delete_requested_handler_{};
         ActionHandler compute_requested_handler_{};
         ActionHandler clear_requested_handler_{};
         ActionHandler toggle_compute_on_point_added_requested_handler_{};
@@ -51,6 +54,14 @@ namespace {
     public:
         void set_point_add_requested_handler(PointAddRequestedHandler handler) override {
             point_add_requested_handler_ = std::move(handler);
+        }
+
+        void set_point_move_requested_handler(PointMoveRequestedHandler handler) override {
+            point_move_requested_handler_ = std::move(handler);
+        }
+
+        void set_point_delete_requested_handler(PointDeleteRequestedHandler handler) override {
+            point_delete_requested_handler_ = std::move(handler);
         }
 
         void set_compute_requested_handler(ActionHandler handler) override {
@@ -154,7 +165,7 @@ TEST_CASE("Presenter initializes the view") {
     ConvexHullViewMock view;
     const ConvexHullUseCaseMock use_case{{}};
 
-    geometry::presentation::ConvexHullPresenter presenter{view, use_case};
+    ConvexHullPresenter presenter{view, use_case};
 
     REQUIRE(view.displayed_points().empty());
     REQUIRE(view.displayed_hull().empty());
@@ -169,7 +180,7 @@ TEST_CASE("Presenter adds points to the view state") {
     };
     const ConvexHullUseCaseMock use_case{expected};
 
-    geometry::presentation::ConvexHullPresenter presenter{view, use_case};
+    ConvexHullPresenter presenter{view, use_case};
 
     for (const auto& point : expected) {
         view.add_point(point);
@@ -188,7 +199,7 @@ TEST_CASE("Presenter calls the application use case") {
     };
     const ConvexHullUseCaseMock use_case{expected_hull};
 
-    geometry::presentation::ConvexHullPresenter presenter{
+    ConvexHullPresenter presenter{
         view,
         use_case
     };
@@ -212,7 +223,7 @@ TEST_CASE("Presenter clears the view") {
         {0.0, 1.0}
     }};
 
-    geometry::presentation::ConvexHullPresenter presenter{view, use_case};
+    ConvexHullPresenter presenter{view, use_case};
 
     view.add_point(Point2D{0.0, 0.0});
     view.compute();
@@ -227,7 +238,7 @@ TEST_CASE("Presenter reports an application error") {
     ConvexHullViewMock view;
     const ConvexHullUseCaseMock use_case{{}, true};
 
-    geometry::presentation::ConvexHullPresenter presenter{view, use_case};
+    ConvexHullPresenter presenter{view, use_case};
 
     view.add_point(Point2D{0.0, 0.0});
     view.compute();
@@ -241,7 +252,7 @@ TEST_CASE("Presenter disconnects handlers on destruction") {
 
     {
         const ConvexHullUseCaseMock use_case{{}};
-        geometry::presentation::ConvexHullPresenter presenter{view, use_case};
+        ConvexHullPresenter presenter{view, use_case};
 
         REQUIRE(view.has_point_handler());
     }

@@ -17,6 +17,7 @@ include(FetchContent)
 include(CTest)
 include(options)
 include(build)
+include(coverage)
 
 # Architecture layers
 add_subdirectory(src/shared_utils)

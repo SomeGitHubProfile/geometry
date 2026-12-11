@@ -26,3 +26,4 @@ target_link_libraries(
     PRIVATE
     geometry::ui::render
 )
+enable_coverage(geometry_ui)

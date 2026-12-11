@@ -27,3 +27,4 @@ target_link_libraries(
     Qt6::OpenGLWidgets
     Qt6::OpenGL
 )
+enable_coverage(geometry_ui_render_opengl)

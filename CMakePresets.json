@@ -8,10 +8,10 @@
   "configurePresets": [
     {
       "name": "domain-only",
-      "displayName": "Domain",
+      "hidden": true,
       "description": "Configure without the Qt desktop application.",
       "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/domain-only",
+      "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "QT_UI_ENABLED": "OFF"
@@ -19,24 +19,22 @@
     },
     {
       "name": "app-debug",
-      "displayName": "Qt application - Debug",
+      "hidden": true,
       "description": "Configure the Qt desktop application.",
       "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build/app-debug",
+      "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "QT_UI_ENABLED": "ON"
       }
-    }
-  ],
-  "buildPresets": [
-    {
-      "name": "domain-only",
-      "configurePreset": "domain-only"
     },
     {
-      "name": "app-debug",
-      "configurePreset": "app-debug"
+      "name": "coverage",
+      "hidden": true,
+      "inherits": "app-debug",
+      "cacheVariables": {
+          "ENABLE_COVERAGE": "ON"
+      }
     }
   ]
 }

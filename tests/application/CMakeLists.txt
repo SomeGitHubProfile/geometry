@@ -11,3 +11,4 @@ target_link_libraries(
 )
 
 catch_discover_tests(geometry_application_tests)
+enable_coverage(geometry_application_tests)

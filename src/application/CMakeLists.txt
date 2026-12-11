@@ -18,3 +18,4 @@ add_library(
 add_library(geometry::application ALIAS geometry_application)
 target_include_directories(geometry_application PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 target_link_libraries(geometry_application PUBLIC geometry::domain)
+enable_coverage(geometry_application)

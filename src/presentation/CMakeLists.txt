@@ -15,3 +15,4 @@ add_library(
 add_library(geometry::presentation ALIAS geometry_presentation)
 target_include_directories(geometry_presentation PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 target_link_libraries(geometry_presentation PUBLIC geometry::application)
+enable_coverage(geometry_presentation)
