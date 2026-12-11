@@ -1,6 +1,6 @@
 #pragma once
 
-#include <geometry/application/convex_hull_use_case.hpp>
+#include <geometry/application/convex_hull/convex_hull_use_case.hpp>
 
 namespace geometry::application {
     class ComputeConvexHull final : public ConvexHullUseCase {

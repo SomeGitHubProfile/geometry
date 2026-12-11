@@ -40,8 +40,8 @@ namespace geometry::shared_utils {
         >;
 
     public:
-        static constexpr size_t TotalSize = (std::tuple_size_v<Tuples> * ...);
-        using type = decltype(make_cartesian_product(logarithmically_make_index_sequence<TotalSize>{}));
+        static constexpr size_t size = (std::tuple_size_v<Tuples> * ...);
+        using type = decltype(make_cartesian_product(logarithmically_make_index_sequence<size>{}));
     };
 
     template<typename... Tuples>

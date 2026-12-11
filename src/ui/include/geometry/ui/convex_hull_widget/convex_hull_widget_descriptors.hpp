@@ -6,7 +6,7 @@
 
 #include <geometry/ui/utils/named_widget.hpp>
 
-namespace geometry::ui::convex_hull_widget {
+namespace geometry::ui::convex_hull {
     inline constexpr NamedWidget<QWidget> canvas_descriptor{"canvas"};
     inline constexpr NamedWidget<QPushButton> compute_button_descriptor{"compute_button"};
     inline constexpr NamedWidget<QPushButton> clear_button_descriptor{"clear_button"};

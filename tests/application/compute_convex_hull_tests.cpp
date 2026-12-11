@@ -1,6 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include <geometry/application/compute_convex_hull.hpp>
+#include <geometry/application/convex_hull/compute_convex_hull.hpp>
 
 #include <limits>
 #include <stdexcept>

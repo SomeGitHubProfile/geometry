@@ -6,15 +6,19 @@
 
 #include <geometry/maths/types/point2d.hpp>
 
-namespace geometry::presentation {
+namespace geometry::presentation::convex_hull {
     class ConvexHullView {
     public:
-        using PointAddedHandler = std::function<void(maths::types::Point2D<>)>;
+        using PointAddRequestedHandler = std::function<void(const maths::types::Point2D<>&)>;
+        using PointMoveRequestedHandler = std::function<void(size_t, const maths::types::Point2D<>&)>;
+        using PointDeleteRequestedHandler = std::function<void(size_t)>;
         using ActionHandler = std::function<void()>;
 
         virtual ~ConvexHullView() = default;
 
-        virtual void set_point_added_handler(PointAddedHandler handler) = 0;
+        virtual void set_point_add_requested_handler(PointAddRequestedHandler handler) = 0;
+        virtual void set_point_move_requested_handler(PointMoveRequestedHandler handler) = 0;
+        virtual void set_point_delete_requested_handler(PointDeleteRequestedHandler handler) = 0;
         virtual void set_compute_requested_handler(ActionHandler handler) = 0;
         virtual void set_clear_requested_handler(ActionHandler handler) = 0;
         virtual void set_toggle_compute_on_point_added_requested_handler(ActionHandler handler) = 0;

@@ -1,11 +1,12 @@
+find_package(Qt6 REQUIRED COMPONENTS Test)
+
 add_executable(
     geometry_ui_tests
+    test_main.cpp
     convex_hull_widget_tests.cpp
     main_window_tests.cpp
-    test_main.cpp
+    globe/sphere_mesh_tests.cpp
 )
-
-find_package(Qt6 REQUIRED COMPONENTS Test)
 
 target_link_libraries(
     geometry_ui_tests

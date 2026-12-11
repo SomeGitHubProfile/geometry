@@ -7,14 +7,14 @@ namespace geometry::shared_utils {
     using BinaryResultOf = decltype(F(std::declval<T>(), std::declval<U>()));
 
     template<typename T, typename U>
-    using AdditionResultOf = BinaryResultOf<T, U, std::plus<>{}>;
+    using AdditionResultOf = BinaryResultOf<T, U, std::plus{}>;
 
     template<typename T, typename U>
-    using SubtractionResultOf = BinaryResultOf<T, U, std::minus<>{}>;
+    using SubtractionResultOf = BinaryResultOf<T, U, std::minus{}>;
 
     template<typename T, typename U>
-    using MultiplicationResultOf = BinaryResultOf<T, U, std::multiplies<>{}>;
+    using MultiplicationResultOf = BinaryResultOf<T, U, std::multiplies{}>;
 
     template<typename T, typename U>
-    using DivisionResultOf = BinaryResultOf<T, U, std::divides<>{}>;
+    using DivisionResultOf = BinaryResultOf<T, U, std::divides{}>;
 }

@@ -1,13 +1,13 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include <geometry/presentation/convex_hull_presenter.hpp>
+#include <geometry/presentation/convex_hull/convex_hull_presenter.hpp>
 
 #include <stdexcept>
 #include <string>
 #include <utility>
 #include <vector>
 
-#include <geometry/application/convex_hull_use_case.hpp>
+#include <geometry/application/convex_hull/convex_hull_use_case.hpp>
 
 using geometry::maths::types::Point2D;
 
@@ -18,7 +18,7 @@ namespace {
         bool displayed_compute_on_point_added_state_{};
         std::string displayed_status_{};
 
-        PointAddedHandler point_added_handler_{};
+        PointAddRequestedHandler point_add_requested_handler_{};
         ActionHandler compute_requested_handler_{};
         ActionHandler clear_requested_handler_{};
         ActionHandler toggle_compute_on_point_added_requested_handler_{};
@@ -30,27 +30,27 @@ namespace {
         ~ConvexHullViewMock() override = default;
 
     private:
-        void emit_point_added(const Point2D<> point) {
-            if (point_added_handler_) {
-                point_added_handler_(point);
+        void request_point_add(const Point2D<> point) {
+            if (point_add_requested_handler_) {
+                point_add_requested_handler_(point);
             }
         }
 
-        void emit_compute_requested() {
+        void request_compute() {
             if (compute_requested_handler_) {
                 compute_requested_handler_();
             }
         }
 
-        void emit_clear_requested() {
+        void request_clear() {
             if (clear_requested_handler_) {
                 clear_requested_handler_();
             }
         }
 
     public:
-        void set_point_added_handler(PointAddedHandler handler) override {
-            point_added_handler_ = std::move(handler);
+        void set_point_add_requested_handler(PointAddRequestedHandler handler) override {
+            point_add_requested_handler_ = std::move(handler);
         }
 
         void set_compute_requested_handler(ActionHandler handler) override {
@@ -94,19 +94,19 @@ namespace {
         }
 
         [[nodiscard]] bool has_point_handler() const noexcept {
-            return static_cast<bool>(point_added_handler_);
+            return static_cast<bool>(point_add_requested_handler_);
         }
 
         void add_point(const Point2D<> point) {
-            emit_point_added(point);
+            request_point_add(point);
         }
 
         void compute() {
-            emit_compute_requested();
+            request_compute();
         }
 
         void clear() {
-            emit_clear_requested();
+            request_clear();
         }
     };
 

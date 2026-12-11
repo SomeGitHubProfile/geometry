@@ -10,9 +10,18 @@ set_target_properties(
 target_link_libraries(
     geometry
     PRIVATE
-    geometry::application
     geometry::ui
+    geometry::ui::render::implementation
 )
+
+if(CMAKE_BUILD_TYPE STREQUAL "Debug" AND WIN32)
+    set_target_properties(${PROJECT_NAME} PROPERTIES WIN32_EXECUTABLE FALSE)
+
+    # Force -mconsole linker flag on MinGW to override Qt's -mwindows
+    if(MINGW)
+        target_link_options(${PROJECT_NAME} PRIVATE -mconsole)
+    endif()
+endif()
 
 if(DEV_DEPLOY_QT_RUNTIME)
     dev_deploy_runtime_qt_executable(geometry)

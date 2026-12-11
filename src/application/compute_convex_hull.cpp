@@ -1,4 +1,4 @@
-#include <geometry/application/compute_convex_hull.hpp>
+#include <geometry/application/convex_hull/compute_convex_hull.hpp>
 
 #include <span>
 
@@ -7,5 +7,5 @@
 using geometry::maths::types::Point2D;
 
 std::vector<Point2D<>> geometry::application::ComputeConvexHull::execute(const std::span<const Point2D<>> points) const {
-    return domain::convex_hull::andrews_monotone_chain(points);
+    return domain::algorithms::convex_hull::andrews_monotone_chain(points);
 }

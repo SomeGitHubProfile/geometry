@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.7)
+cmake_minimum_required(VERSION 4.3)
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 project(
@@ -8,7 +8,7 @@ project(
 )
 
 # Project-wide defaults for C++ compilation
-set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON) # Generate compile_commands.json for tooling such as clang-tidy
@@ -26,7 +26,7 @@ add_subdirectory(src/application)
 add_subdirectory(src/presentation)
 
 if(QT_UI_ENABLED) # Qt UI required if we build executable application
-    find_package(Qt6 6.8 REQUIRED COMPONENTS Widgets)
+    find_package(Qt6 6.8 REQUIRED COMPONENTS Widgets OpenGL OpenGLWidgets)
     qt_standard_project_setup()
 
     add_subdirectory(src/ui)

@@ -8,23 +8,22 @@
 #include <vector>
 
 #include <geometry/maths/types/point2d.hpp>
-#include <geometry/maths/functions/cross_product_2d.hpp>
+#include <geometry/domain/algorithms/orientation_predicate.hpp>
 
 using geometry::maths::types::Point2D;
-using geometry::maths::functions::cross_product_2d;
+using namespace geometry::domain::algorithms;
 
 namespace {
     std::vector<Point2D<>> build_chain(const std::ranges::input_range auto& sorted_points) {
         std::vector<Point2D<>> chain;
-
         for (const auto& point : sorted_points) {
             while (
                 chain.size() >= 2 &&
-                cross_product_2d(
+                orientation_predicate(
                     chain[chain.size() - 2],
                     chain.back(),
                     point
-                ) <= 0
+                ) != TurnOrientation::CounterClockwise
             ) {
                 chain.pop_back();
             }
@@ -36,7 +35,7 @@ namespace {
     }
 }
 
-std::vector<Point2D<>> geometry::domain::convex_hull::andrews_monotone_chain(const std::span<const Point2D<>> points) {
+std::vector<Point2D<>> convex_hull::andrews_monotone_chain(const std::span<const Point2D<>> points) {
     for (const auto& [x, y] : points) {
         if (!std::isfinite(x) || !std::isfinite(y)) {
             throw std::invalid_argument("Point coordinates must be finite");
@@ -61,6 +60,5 @@ std::vector<Point2D<>> geometry::domain::convex_hull::andrews_monotone_chain(con
         std::make_move_iterator(upper_chain.begin()),
         std::make_move_iterator(upper_chain.end())
     );
-
     return lower_chain;
 }

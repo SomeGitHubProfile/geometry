@@ -7,7 +7,7 @@
 #include <QTest>
 #include <QWidget>
 
-#include <geometry/ui/convex_hull_widget/convex_hull_widgets_descriptors.hpp>
+#include <geometry/ui/convex_hull_widget/convex_hull_widget_descriptors.hpp>
 
 using namespace geometry::ui::convex_hull_widget;
 
@@ -22,7 +22,7 @@ TEST_CASE("ConvexHullWidget forwards point clicks") {
     int called_count = 0;
     geometry::maths::types::Point2D received_point{};
 
-    view.set_point_added_handler(
+    view.set_point_add_requested_handler(
         [&](const geometry::maths::types::Point2D<> point) {
             ++called_count;
             received_point = point;
