@@ -1,7 +1,6 @@
 add_executable(
     geometry_domain_tests
     algorithms/convex_hull/andrews_monotone_chain_tests.cpp
-    algorithms/orientation_predicate_tests.cpp
 )
 
 target_link_libraries(

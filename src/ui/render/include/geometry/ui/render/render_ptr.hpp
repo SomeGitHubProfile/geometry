@@ -1,6 +1,6 @@
 #pragma once
 
-#include <QPointer.h>
+#include <QPointer>
 #include <QWidget>
 
 namespace geometry::ui::render {

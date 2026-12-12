@@ -1,6 +1,7 @@
 #include <geometry/ui/render/backend/globe/sphere_mesh.hpp>
 
 #include <cmath>
+#include <numbers>
 
 #include <geometry/ui/render/types/vector.hpp>
 

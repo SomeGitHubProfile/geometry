@@ -1,5 +1,7 @@
 #pragma once
 
+#include <type_traits>
+
 #include <geometry/shared_utils/type_traits/flat_tuple.hpp>
 
 namespace geometry::shared_utils {

@@ -1,6 +1,7 @@
 import argparse
 import subprocess
 import sys
+import webbrowser
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -15,6 +16,11 @@ def create_parser() -> argparse.ArgumentParser:
     generate.add_argument('--build-dir', type = Path, required = True)
     generate.add_argument('--config', type = Path)
     generate.add_argument('--gcov-executable', type = Path)
+    generate.add_argument(
+        '--show',
+        action = 'store_true',
+        help = 'Open the generated HTML report in the default browser.'
+    )
 
     return parser
 
@@ -37,4 +43,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
     print(f'HTML report: {result.html_path}')
     print(f'JSON report: {result.json_path}')
     print(f'Inventory: {result.inventory_path}')
+
+    if args.show:
+        webbrowser.open(result.html_path.resolve().as_uri())
+
     return 0

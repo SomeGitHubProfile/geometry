@@ -23,8 +23,5 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug" AND WIN32)
     endif()
 endif()
 
-if(DEV_DEPLOY_QT_RUNTIME)
-    dev_deploy_runtime_qt_executable(geometry)
-endif()
-
+dev_deploy_runtime_qt_executable(geometry)
 enable_coverage(geometry)
